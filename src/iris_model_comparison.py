@@ -79,7 +79,9 @@ svr_model.fit(X_train_scaled, y_train_encoded)
 y_pred_svr = svr_model.predict(X_test_scaled)
 svr_mse = mean_squared_error(y_test_encoded, y_pred_svr)
 
-log_reg_accuracy, svc_accuracy, svr_mse
+print(f"Acurácia do modelo Regressão Logística: {log_reg_accuracy * 100:.2f}%")
+print(f"Acurácia do modelo SVC: {svc_accuracy * 100:.2f}%")
+print(f"Erro quadrático médio (MSE) do modelo SVR: {svr_mse:.4f}")
 
 """**EXPLICAÇÃO:**
 
