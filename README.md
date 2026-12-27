@@ -2,6 +2,8 @@
 
 Trabalho final com **script, notebook e documentação em PDF** para comparar diferentes modelos supervisionados no dataset **Iris**.
 
+**Créditos:** trabalho em grupo, realizado por cinco participantes, listados no início do notebook.
+
 ## Problema resolvido
 
 Avaliar se modelos clássicos e redes neurais melhoram o desempenho de classificação no conjunto Iris.
@@ -10,7 +12,7 @@ Avaliar se modelos clássicos e redes neurais melhoram o desempenho de classific
 
 - leitura do dataset Iris local;
 - testes com regressão logística, SVC, SVR, Árvore de Decisão, Random Forest e rede neural densa;
-- comparação de acurácia e inspeção das previsões.
+- comparação de acurácia (erro quadrático médio, no caso do SVR) e inspeção das previsões.
 
 ## Stack
 
@@ -54,12 +56,20 @@ pip install -r requirements.txt
 python src/iris_model_comparison.py
 ```
 
-Notebook:
+Notebook (requer o Jupyter, que não está no `requirements.txt`):
 
 ```bash
+pip install notebook
 jupyter notebook notebooks/iris-model-comparison-final-project.ipynb
 ```
 
 ## Resultado esperado
 
-O projeto imprime a acurácia dos modelos comparados, mostra previsões versus classes reais e inclui o PDF original do trabalho em `docs/`.
+O projeto imprime a acurácia dos modelos comparados (e o MSE do SVR), mostra previsões versus classes reais e inclui o PDF original do trabalho em `docs/`.
+
+Regressão logística, SVC, Árvore de Decisão e Random Forest acertam 100 % do conjunto de teste (45 amostras). A rede neural, sem semente fixa, variou entre 0,87 e 1,00 em cinco execuções.
+
+## Limitações
+
+- O conjunto de teste é pequeno e há uma única divisão, sem validação cruzada; 100 % de acerto não garante o mesmo desempenho em dados novos.
+- A rede neural usa outra divisão (25 % para teste, 38 amostras) em vez dos 30 % dos demais modelos, então a comparação entre eles não é exata.
